@@ -1,0 +1,216 @@
+/* Routing controls use the same direction as the receipt columns. */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  isolation: isolate;
+}
+.mode-switch::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 11px) / 2);
+  background: var(--paper, white);
+  border-radius: 8px;
+  box-shadow: 0 1px 4px #42232220;
+  z-index: -1;
+}
+.mode-switch[data-mode="after"]::before {
+  transform: translateX(calc(100% + 3px));
+  background: var(--sage, #dceee2);
+}
+.mode-switch[data-mode="before"]::before {
+  background: var(--peach, #ffdfcc);
+}
+.office .queue small.routing-error {
+  color: var(--rust);
+  font-weight: 650;
+}
+.mode-switch button[aria-pressed="true"],
+.office .mode-switch button[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text, #401327);
+}
+.route-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.route-hint {
+  color: var(--mint, #236344);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.route-hint[data-mode="before"] {
+  color: var(--rust, #913a16);
+}
+.route-hint svg {
+  flex: none;
+}
+.quote-routing {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.quote-routing .route-hint {
+  max-width: 54ch;
+}
+.outcome {
+  --tone: var(--mint);
+  --tint: var(--sage);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tint) 77%, var(--paper));
+  padding: 19px 24px;
+}
+.outcome[data-failed="true"] {
+  --tone: var(--rust);
+  --tint: var(--peach);
+}
+.outcome-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+.outcome-copy > svg {
+  flex: none;
+}
+.office .outcome h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 670;
+}
+.office .outcome p {
+  color: var(--text);
+  max-width: 68ch;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.comparison[data-mode="before"] {
+  --selected: var(--peach);
+  --ink: var(--rust);
+}
+.comparison[data-mode="after"] {
+  --selected: var(--sage);
+  --ink: var(--mint);
+}
+.proof-head {
+  align-items: stretch;
+}
+.comparison[data-mode="before"] :is(.proof-head, .proof-row) > :nth-child(3),
+.comparison[data-mode="after"] :is(.proof-head, .proof-row) > :nth-child(4) {
+  background: color-mix(in srgb, var(--selected) 45%, transparent);
+  box-shadow: inset 2px 0 color-mix(in srgb, var(--ink) 27%, transparent);
+}
+.comparison[data-mode="before"] .proof-head > :nth-child(3),
+.comparison[data-mode="after"] .proof-head > :nth-child(4) {
+  background: var(--selected);
+  box-shadow: inset 0 3px var(--ink);
+}
+.comparison[data-mode="before"] .proof-row > .bad {
+  background: color-mix(in srgb, var(--peach) 72%, transparent);
+}
+@media (max-width: 820px) {
+  .outcome {
+    padding: 16px;
+    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .outcome-copy {
+    gap: 9px;
+  }
+  .office .outcome h3 {
+    font-size: 16px;
+  }
+  .office .outcome p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mode-switch::before {
+    transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.18, 1);
+  }
+  .theme-switch svg {
+    animation: turn-icon 0.58s cubic-bezier(0.2, 0.85, 0.23, 1) both;
+  }
+  .comparison[data-mode="before"] .proof-row > :nth-child(3),
+  .comparison[data-mode="after"] .proof-row > :nth-child(4) {
+    animation: mark-cell 0.5s calc(0.31s + var(--row, 0) * 34ms) ease-out
+      backwards;
+  }
+  :root[data-shift]::view-transition {
+    pointer-events: none;
+  }
+  :root[data-shift]::view-transition-group(root) {
+    animation: none;
+  }
+  :root[data-shift]::view-transition-old(root),
+  :root[data-shift]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root[data-shift="theme"]::view-transition-new(root) {
+    animation: theme-bloom 0.7s cubic-bezier(0.38, 0.06, 0.12, 1) both;
+  }
+
+  @supports not selector(::view-transition-new(root)) {
+    .office,
+    .office * {
+      transition:
+        background-color 0.42s,
+        color 0.42s,
+        border-color 0.42s;
+    }
+    .outcome {
+      animation: arrive 0.45s ease-out;
+    }
+  }
+}
+@keyframes theme-bloom {
+  from {
+    clip-path: circle(0 at var(--theme-origin));
+  }
+  to {
+    clip-path: circle(var(--theme-radius) at var(--theme-origin));
+  }
+}
+@keyframes turn-icon {
+  from {
+    transform: rotate(-110deg) scale(0.4);
+  }
+  65% {
+    transform: rotate(14deg) scale(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes mark-cell {
+  from {
+    background-color: transparent;
+    box-shadow: none;
+  }
+  42% {
+    background-color: var(--selected);
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(-3px);
+    opacity: 0.55;
+  }
+  55% {
+    transform: translateY(2px) scale(1.06);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

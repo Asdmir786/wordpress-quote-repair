@@ -1,0 +1,347 @@
+@media (min-width: 761px) and (max-width: 1020px) {
+  :root {
+    --edge: 4vw;
+  }
+  nav {
+    gap: 15px;
+    font-size: 14px;
+  }
+  header .pill {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .logo {
+    font-size: 27px;
+  }
+  .intro p {
+    max-width: 39vw;
+  }
+  .intro-links {
+    gap: 18px;
+  }
+  .intro-links a {
+    font-size: 14px;
+  }
+  .footnav {
+    gap: 18px;
+  }
+  .hero-image {
+    width: 51vw;
+    right: 1vw;
+  }
+  .brief {
+    gap: 3.5vw;
+  }
+  .split article {
+    padding: 4vw;
+  }
+  .process article {
+    padding: 0;
+  }
+  .rows p {
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root {
+    --edge: 6vw;
+  }
+  header {
+    height: 76px;
+  }
+  header .pill {
+    font-size: 13px;
+    min-height: 37px;
+    gap: 7px;
+    padding: 0 14px;
+  }
+  header .pill svg {
+    width: 15px;
+  }
+  .logo {
+    font-size: 27px;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    width: 40px;
+    margin-right: -9px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: grid;
+    gap: 0;
+    position: absolute;
+    top: 94%;
+    left: 4%;
+    right: 4%;
+    padding: 12px 20px;
+    background: var(--base);
+    box-shadow: 0 18px 28px #49111e15;
+    border-radius: 18px;
+    animation: rise 0.3s var(--ease);
+  }
+  nav > a,
+  nav button {
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+  }
+  .sheet {
+    position: static;
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+  }
+  .sheet img {
+    width: 36px;
+  }
+  .hero {
+    min-height: 100svh;
+    grid-template-rows: auto 1fr auto;
+  }
+  .stage {
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: stretch;
+    gap: 1vh;
+  }
+  .intro {
+    padding: clamp(12px, 2.3vh, 28px) 0 0;
+  }
+  .intro h1 {
+    font-size: min(13vw, 9svh);
+    line-height: 0.99;
+    letter-spacing: -0.072em;
+  }
+  .intro p {
+    margin: 1em 0 1.22em;
+    font-size: clamp(16px, 4.2vw, 19px);
+    max-width: 24em;
+  }
+  .intro-links {
+    gap: 5vw;
+  }
+  .intro-links a {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .intro-links .pill {
+    padding: 0 18px;
+    min-height: 46px;
+  }
+  .hero-image {
+    position: relative;
+    width: min(94vw, 48svh);
+    align-self: center;
+    top: auto;
+    right: auto;
+    transform: none;
+    animation: rise 0.8s var(--ease) both;
+  }
+  .rail {
+    font-size: 14px;
+    padding: 1vh var(--edge) max(22px, 3vh);
+  }
+  .position {
+    gap: 9px;
+  }
+  .position i {
+    width: 15vw;
+  }
+  .carousel {
+    gap: 7px;
+  }
+  .carousel a {
+    gap: 4px;
+    margin-right: 4px;
+  }
+  .carousel .circle {
+    width: 40px;
+  }
+  .circle svg {
+    width: 20px;
+  }
+  .grid,
+  .split,
+  .brief,
+  .messages {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    gap: 38px;
+    margin-top: 32px;
+  }
+  .split article {
+    padding: 54px var(--edge);
+  }
+  .tactile img {
+    max-height: 80vw;
+  }
+  .process {
+    padding: 65px var(--edge);
+    gap: 32px;
+  }
+  .process article {
+    padding: 0;
+  }
+  .process h2 {
+    font-size: 11vw;
+  }
+  .rows {
+    margin-top: 26px;
+  }
+  .rows p {
+    margin-left: 0;
+  }
+  .fold {
+    min-height: 88vw;
+  }
+  .footlead {
+    align-items: start;
+    gap: 28px;
+    flex-direction: column;
+  }
+  .footlead h2 {
+    font-size: 13vw;
+  }
+  .footlead .pill {
+    font-size: 15px;
+  }
+  .footnav {
+    flex-wrap: wrap;
+    gap: 16px 21px;
+    font-size: 15px;
+  }
+  .footnav .logo {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .fine {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .detail > div {
+    position: static;
+  }
+  .detail article {
+    padding-top: 32px;
+  }
+  .brief {
+    padding-bottom: 52px;
+  }
+  .preview {
+    height: clamp(295px, 39svh, 410px);
+    position: relative;
+    top: 0;
+  }
+  .studio,
+  .second .preview {
+    display: none;
+  }
+  .caption {
+    font-size: 14px;
+    padding: 14px 5%;
+  }
+  .gesture {
+    font-size: 12px;
+  }
+  .viewer {
+    min-height: 0;
+  }
+  .canvas {
+    inset: 10% 0 16%;
+  }
+  .view-tools .circle {
+    width: 36px;
+  }
+  .view-tools .line {
+    font-size: 14px;
+  }
+  .view-tools {
+    bottom: 1%;
+    gap: 9px;
+  }
+  input,
+  select,
+  textarea {
+    padding: 10px;
+  }
+  .measure,
+  .two {
+    gap: 9px;
+  }
+  form {
+    max-width: none;
+  }
+  form .pill {
+    min-height: 52px;
+  }
+  .desk {
+    padding-top: 24px;
+  }
+  .tabs {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .messages > div {
+    max-height: 225px;
+    overflow: auto;
+  }
+  .messages article {
+    padding: 22px;
+  }
+  .messages dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .messages dt {
+    font-size: 13px;
+  }
+  .messages > * {
+    min-width: 0;
+  }
+}
+@media (max-width: 370px) {
+  .intro-links {
+    gap: 13px;
+  }
+  .intro-links a {
+    font-size: 13px;
+  }
+  .intro-links .pill {
+    padding: 0 12px;
+  }
+  .carousel a svg {
+    display: none;
+  }
+  .position i {
+    width: 11vw;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  .tabs {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

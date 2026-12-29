@@ -1,0 +1,205 @@
+/* A folded envelope covers the handoff from the original page to the new one. */
+.route-fold {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-shift="before"] {
+    --fold-ink: #52192e;
+    --fold-stock: #ffb38b;
+    --fold-direction: -1;
+  }
+  :root[data-shift="after"] {
+    --fold-ink: #123e35;
+    --fold-stock: #acf0c6;
+    --fold-direction: 1;
+  }
+  :root:is([data-shift="before"], [data-shift="after"]) .route-fold {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    view-transition-name: dispatch;
+    place-items: center;
+    pointer-events: none;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--fold-stock);
+    background: var(--fold-ink);
+  }
+  .route-fold::before,
+  .route-fold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(155deg, #ffffff17, transparent 74%);
+    clip-path: polygon(0 0, 50% 66%, 100% 0);
+    animation: flap-top 1.2s cubic-bezier(0.24, 0.76, 0.24, 1) both;
+  }
+  .route-fold::after {
+    background: linear-gradient(10deg, #0002, #ffffff12);
+    clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+    animation-name: flap-bottom;
+  }
+  .fold-face {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    animation: stamp-face 1.22s both;
+  }
+  .fold-face svg {
+    width: clamp(72px, 10vmin, 114px);
+    overflow: visible;
+  }
+  .fold-letter {
+    animation: post-letter 0.62s 0.08s cubic-bezier(0.18, 0.84, 0.21, 1) both;
+    transform-origin: center;
+  }
+  .fold-mark {
+    stroke-dasharray: 1;
+    animation: ink-mark 0.27s 0.42s ease-out both;
+  }
+  .fold-face strong {
+    color: #fffbf1;
+    font-size: clamp(46px, 8vmin, 92px);
+    font-weight: 610;
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+  .fold-face span {
+    font-size: clamp(16px, 2vmin, 22px);
+    letter-spacing: -0.015em;
+  }
+  [data-shift="after"] .show-before,
+  [data-shift="before"] .show-after {
+    display: none;
+  }
+  :root::view-transition-group(dispatch) {
+    z-index: 2;
+    animation: none;
+    pointer-events: none;
+  }
+  :root::view-transition-new(dispatch) {
+    animation: enter-right 1.22s cubic-bezier(0.56, 0.03, 0.18, 1) both;
+    mix-blend-mode: normal;
+  }
+  :root[data-shift="before"]::view-transition-new(dispatch) {
+    animation-name: enter-left;
+  }
+  :root:is([data-shift="before"], [data-shift="after"])::view-transition-old(
+      root
+    ) {
+    animation: desk-out 0.38s cubic-bezier(0.55, 0, 0.4, 1) both;
+  }
+  :root:is([data-shift="before"], [data-shift="after"])::view-transition-new(
+      root
+    ) {
+    animation: desk-in 0.44s 0.78s cubic-bezier(0.2, 0.75, 0.23, 1) both;
+  }
+  :root:is([data-shift="before"], [data-shift="after"])::view-transition {
+    background: var(--fold-ink);
+  }
+  /* Start the field sequence only once the envelope has cleared the receipt. */
+  :root:is([data-shift="before"], [data-shift="after"])
+    .sales-receipt
+    :is(.quote-line, .quote-line svg, .missing-quote, .missing-quote svg),
+  :root:is([data-shift="before"], [data-shift="after"]) .dispatch-result > svg {
+    animation-play-state: paused;
+  }
+}
+@keyframes enter-right {
+  0% {
+    clip-path: polygon(112% 0, 100% 0, 100% 100%, 112% 100%, 100% 50%);
+  }
+  31%,
+  67% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, -12% 50%);
+  }
+  100% {
+    clip-path: polygon(0 0, -18% 0, -18% 100%, 0 100%, -12% 50%);
+  }
+}
+@keyframes enter-left {
+  0% {
+    clip-path: polygon(0 0, -12% 0, 0 50%, -12% 100%, 0 100%);
+  }
+  31%,
+  67% {
+    clip-path: polygon(0 0, 100% 0, 112% 50%, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(118% 0, 100% 0, 112% 50%, 100% 100%, 118% 100%);
+  }
+}
+@keyframes desk-out {
+  to {
+    transform: scale(0.965);
+    opacity: 0;
+  }
+}
+@keyframes desk-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes flap-top {
+  from {
+    transform: translateY(-42%);
+  }
+  54% {
+    transform: none;
+  }
+  to {
+    transform: translateY(-34%);
+  }
+}
+@keyframes flap-bottom {
+  from {
+    transform: translateY(36%);
+  }
+  57% {
+    transform: none;
+  }
+  to {
+    transform: translateY(38%);
+  }
+}
+@keyframes post-letter {
+  from {
+    transform: translateX(calc(75px * var(--fold-direction)))
+      rotate(calc(18deg * var(--fold-direction))) scale(0.75);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ink-mark {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes stamp-face {
+  0%,
+  12% {
+    transform: translateY(14px) scale(0.95);
+    opacity: 0;
+  }
+  33%,
+  68% {
+    transform: none;
+    opacity: 1;
+  }
+  86%,
+  100% {
+    transform: translateY(-14px) scale(1.03);
+    opacity: 0;
+  }
+}

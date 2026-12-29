@@ -1,0 +1,22 @@
+<?php
+define('DB_NAME', 'foldform');
+define('DB_USER', 'local');
+define('DB_PASSWORD', '');
+define('DB_HOST', 'localhost');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', '');
+define('DB_ENGINE', 'sqlite');
+define('DB_DIR', getenv('FOLD_ROOT') . '/db/');
+define('DB_FILE', 'foldform.sqlite');
+define('WP_HOME', getenv('FOLD_URL'));
+define('WP_SITEURL', WP_HOME);
+define('WP_ENVIRONMENT_TYPE', 'local');
+define('WP_HTTP_BLOCK_EXTERNAL', true);
+define('DISALLOW_FILE_MODS', true);
+define('DISABLE_WP_CRON', true);
+define('WP_DEBUG', true);
+define('WP_DEBUG_DISPLAY', false);
+define('WP_DEBUG_LOG', getenv('FOLD_ROOT') . '/php-errors.log');
+$table_prefix = 'ff_';
+defined('ABSPATH') || define('ABSPATH', __DIR__ . '/');
+require_once ABSPATH . 'wp-settings.php';

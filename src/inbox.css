@@ -1,0 +1,361 @@
+/* Keep the queue primary, with a single routing control above it. */
+.office {
+  --rail: #351923;
+  --rail-text: #fff7ee;
+  --rail-muted: #cbb5b8;
+}
+.office.night {
+  --rail: #191315;
+  --rail-muted: #bda7aa;
+}
+.work-side {
+  background: var(--rail);
+  color: var(--rail-text);
+  border-color: #ffffff12;
+}
+.office .work-side .logo {
+  color: var(--rail-text);
+}
+.office .work-side small {
+  color: var(--rail-muted);
+}
+.work-nav > small {
+  border-top: 1px solid #ffffff21;
+  margin: 20px 12px 4px;
+  padding-top: 19px;
+  font-weight: 600;
+}
+.office .work-side button:hover,
+.office .work-side .side-end a:hover {
+  background: #ffffff12;
+}
+.office .work-side button[aria-current="page"] {
+  color: #401327;
+  background: #ffc09d;
+}
+.work-side button:not([aria-current]) svg,
+.work-side .side-end a svg {
+  color: var(--rail-muted);
+}
+.work-nav b {
+  font-variant-numeric: tabular-nums;
+}
+.work-top {
+  height: 64px;
+}
+.office .work-content {
+  padding-block: clamp(25px, 2.4vw, 40px);
+}
+.office .desk-heading h1 {
+  font-size: clamp(29px, 2.55vw, 42px);
+}
+.desk-heading .sync {
+  margin: 6px 0 0;
+}
+.dispatch-console {
+  --tone: var(--mint);
+  --tint: var(--sage);
+  display: flex;
+  align-items: stretch;
+  background: var(--paper);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+.dispatch-console[data-mode="before"] {
+  --tone: var(--rust);
+  --tint: var(--peach);
+}
+.dispatch-setting,
+.dispatch-result {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+}
+.office .dispatch-setting h2 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.dispatch-result {
+  flex: 1;
+  background: color-mix(in srgb, var(--tint) 65%, var(--paper));
+  color: var(--tone);
+  border-left: 1px solid var(--stroke);
+}
+.dispatch-result strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+.dispatch-result .route-hint {
+  margin-top: 3px;
+  color: var(--text);
+}
+.dispatch-result .route-hint svg {
+  display: none;
+}
+.dispatch-console + .work-panel {
+  margin-top: 20px;
+}
+.panel-title {
+  min-height: 58px;
+}
+.queue-scope,
+.queue-scope > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.queue-scope {
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 24px;
+}
+.queue-scope > div {
+  gap: clamp(14px, 2vw, 32px);
+}
+.office .queue-scope button {
+  font-size: 13px;
+  gap: 7px;
+}
+.office .queue-scope button[aria-pressed] {
+  min-height: 43px;
+  font-weight: 580;
+  border-bottom: 2px solid transparent;
+  color: var(--sub);
+}
+.queue-scope button b {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 19px;
+  min-width: 19px;
+  border-radius: 5px;
+  background: var(--side);
+  font-weight: 640;
+}
+.office .queue-scope button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.queue-scope button[aria-pressed="true"] b {
+  background: var(--accent);
+  color: var(--inverse);
+}
+.office .queue-scope button[aria-pressed]:hover {
+  background: transparent;
+  color: var(--accent);
+}
+.office .queue-scope .inspect-route {
+  padding: 0 6px;
+  border-radius: 6px;
+}
+.queue > button[data-mode="before"] {
+  box-shadow: inset 3px 0 #d36935;
+}
+.queue > button[data-mode="before"] .mailbox small {
+  color: var(--rust);
+}
+.queue > button[data-mode="after"] .mailbox small {
+  color: var(--mint);
+}
+.queue > button {
+  padding-block: 13px;
+}
+.queue-head {
+  background: var(--ground);
+  font-weight: 600;
+}
+.queue .arrival {
+  font-variant-numeric: tabular-nums;
+}
+.office .work-empty {
+  padding: 35px 18px;
+  gap: 10px;
+}
+.office .work-empty h3 {
+  font-size: 18px;
+}
+.office .work-empty p {
+  max-width: 45ch;
+}
+@media (min-width: 961px) {
+  .work-content:has(.desk-heading) {
+    max-width: 1420px;
+  }
+  .work-side .side-end {
+    padding-top: 16px;
+    border-top: 1px solid #ffffff21;
+  }
+}
+@media (max-width: 1120px) {
+  .dispatch-setting {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 18px;
+  }
+  .dispatch-result {
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 760px) {
+  .office .work-content {
+    padding-block: 20px;
+  }
+  .work-top {
+    height: 55px;
+  }
+  .desk-heading .sync {
+    font-size: 11px;
+  }
+  .office .desk-heading h1 {
+    font-size: clamp(21px, 5.8vw, 29px);
+    letter-spacing: -0.045em;
+  }
+  .dispatch-console {
+    display: block;
+    margin-top: 16px;
+  }
+  .dispatch-setting {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+  .dispatch-result {
+    padding: 12px 14px;
+    gap: 12px;
+    border-left: none;
+    border-top: 1px solid var(--stroke);
+  }
+  .dispatch-result strong {
+    font-size: 14px;
+  }
+  .dispatch-result .route-hint {
+    font-size: 12px;
+  }
+  .office .dispatch-setting h2 {
+    font-size: 14px;
+  }
+  .queue-scope {
+    padding: 0 16px;
+  }
+  .queue-scope > div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .office .queue-scope button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .office .queue-scope .inspect-route {
+    order: -1;
+    padding: 0;
+    min-height: 28px;
+    margin-bottom: 2px;
+  }
+  .queue-scope button b {
+    font-size: 11px;
+    min-width: 16px;
+    line-height: 17px;
+  }
+  .dispatch-console + .work-panel {
+    margin-top: 14px;
+  }
+  .panel-title {
+    min-height: 48px;
+  }
+  .desk-heading:has(.inspect-route) .create-request {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .office .desk-heading .inspect-route {
+    padding: 0;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .office .desk-heading .primary {
+    height: 38px;
+  }
+  .office .desk-heading .primary svg {
+    width: 15px;
+  }
+}
+@media (max-width: 370px) {
+  .dispatch-setting {
+    padding-inline: 10px;
+  }
+  .office .dispatch-setting h2 {
+    font-size: 13px;
+  }
+  .office .dispatch-setting .mode-switch button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .office .queue-scope button {
+    font-size: 11px;
+  }
+  .queue-scope {
+    padding-inline: 10px;
+  }
+  .office .desk-heading .primary {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .queue > button > svg {
+    transition: transform 0.2s;
+  }
+  .queue > button:hover > svg {
+    transform: translateX(3px);
+  }
+  .work-nav button,
+  .queue-scope button {
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .dispatch-result > svg {
+    animation: route-in 0.4s var(--ease) both;
+  }
+  .work-content > .work-panel,
+  .work-content > .brief-view {
+    animation: panel-in 0.29s var(--ease) both;
+  }
+  .tools button[aria-label="Refresh"]:disabled svg {
+    animation: refresh-mail 1s linear infinite;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes refresh-mail {
+  to {
+    transform: rotate(1turn);
+  }
+}

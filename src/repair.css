@@ -1,0 +1,232 @@
+.mode-switch,
+.create-request,
+.proof-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mode-switch {
+  padding: 4px;
+  background: var(--side, #f3eae2);
+  border: 1px solid var(--stroke, #e8dbcd);
+  border-radius: 12px;
+  gap: 3px;
+  width: fit-content;
+  flex: none;
+}
+.mode-switch button,
+.office .mode-switch button {
+  min-height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 620;
+  padding: 0 12px;
+  color: var(--sub, #734d57);
+}
+.mode-switch button[aria-pressed="true"] {
+  color: var(--text, #401327);
+  background: var(--paper, white);
+  box-shadow: 0 1px 4px #42232220;
+}
+.mode-switch .mode-before[aria-pressed="true"] svg {
+  color: var(--rust, #a2421a);
+}
+.mode-switch .mode-after[aria-pressed="true"] svg {
+  color: var(--mint, #236344);
+}
+.create-request {
+  flex-wrap: wrap;
+}
+.proof-title {
+  justify-content: space-between;
+  padding: 20px 24px;
+  flex-wrap: wrap;
+}
+.proof-title p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.proof-head,
+.proof-row {
+  display: grid;
+  grid-template-columns: 16% repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--stroke);
+  padding: 0 12px;
+}
+.proof-row > *,
+.proof-head > * {
+  padding: 11px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.proof-head {
+  background: var(--ground);
+  align-items: center;
+}
+.proof-head strong,
+.proof-row strong {
+  font-size: 14px;
+}
+.proof-head small,
+.proof-row small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 480;
+}
+.proof-row > span {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.proof-row > span span {
+  min-width: 0;
+}
+.proof-row svg {
+  position: relative;
+  top: 3px;
+  stroke-width: 2.3;
+}
+.proof-row .match svg,
+.comparison .good {
+  color: var(--mint);
+}
+.comparison .bad,
+.comparison .bad small {
+  color: var(--rust);
+}
+.proof-row .bad {
+  background: color-mix(in srgb, var(--peach) 37%, transparent);
+}
+.route-row .good {
+  background: color-mix(in srgb, var(--sage) 65%, transparent);
+}
+.route-row > span {
+  font-weight: 620;
+  display: block;
+}
+.route-row svg {
+  margin-right: 6px;
+}
+.cause {
+  padding: 19px 24px;
+  border-top: 1px solid var(--stroke);
+  background: var(--ground);
+}
+.cause p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  max-width: 90ch;
+}
+.cause details {
+  border: 0;
+}
+.cause summary {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  gap: 6px;
+  padding: 12px 0 0;
+}
+.cause details[open] summary svg {
+  transform: rotate(180deg);
+}
+.cause pre {
+  padding: 16px;
+  background: var(--paper);
+  font-size: 13px;
+  overflow: auto;
+  border-radius: 10px;
+  max-height: 400px;
+}
+@media (max-width: 1120px) {
+  .office .work-heading {
+    flex-wrap: wrap;
+  }
+  .proof-head,
+  .proof-row {
+    padding: 0 7px;
+  }
+  .proof-head > *,
+  .proof-row > * {
+    padding: 10px 8px;
+  }
+  .delivery-count {
+    display: block;
+  }
+  .proof-head small > span:first-child {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .proof-title,
+  .cause {
+    padding: 16px;
+  }
+  .proof-head,
+  .proof-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 6px;
+  }
+  .proof-head > span {
+    display: none;
+  }
+  .proof-row > strong {
+    grid-column: 1/-1;
+    color: var(--sub);
+    padding: 10px 6px 2px;
+    font-size: 12px;
+  }
+  .proof-head strong,
+  .proof-row > span {
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+  .proof-head small,
+  .proof-row small {
+    font-size: 11px;
+  }
+  .proof-row > span {
+    display: block;
+    white-space: normal;
+  }
+  .proof-row svg {
+    margin-right: 4px;
+    width: 13px;
+  }
+  .proof-row .match svg {
+    display: none;
+  }
+  .create-request {
+    gap: 6px;
+  }
+  .office .mode-switch button {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .office .create-request .primary {
+    height: 44px;
+  }
+  .brief-view > .work-heading label {
+    min-width: 116px;
+  }
+  .comparison .proof-head {
+    position: relative;
+  }
+}
+@media (max-width: 390px) {
+  .office .create-request .mode-switch svg {
+    display: none;
+  }
+  .office .create-request .primary {
+    padding: 0 9px;
+  }
+  .proof-head small {
+    font-size: 10px;
+  }
+}

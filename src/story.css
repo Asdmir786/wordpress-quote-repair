@@ -1,0 +1,345 @@
+.playback {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 42px;
+}
+.playback:hover {
+  opacity: 0.65;
+}
+.hero {
+  min-height: 100svh;
+}
+.hero .intro p {
+  min-height: 2.86em;
+}
+.hero .intro h1 {
+  white-space: nowrap;
+}
+.opening {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 680px) and (min-width: 360px) {
+  .opening {
+    padding: 0;
+  }
+  .opening .hero {
+    position: sticky;
+    top: 0;
+    margin-bottom: 0;
+  }
+  .opening:after {
+    content: "";
+    display: block;
+    height: 122svh;
+    pointer-events: none;
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 19/10) {
+  .opening .stage {
+    min-height: 30vw;
+  }
+}
+@media (max-width: 760px) {
+  .hero .intro p {
+    font-size: clamp(15px, 3.95vw, 19px);
+    max-width: 25em;
+  }
+  .hero .position {
+    gap: 6px;
+  }
+  .hero .position i {
+    width: 11vw;
+  }
+  .hero .carousel {
+    gap: 5px;
+  }
+  .hero .carousel a {
+    gap: 3px;
+    margin-right: 1px;
+  }
+  .hero .carousel svg:not(.circle svg) {
+    display: none;
+  }
+  .hero .hero-image {
+    width: min(94vw, 44svh, max(270px, 100svh - 405px));
+  }
+}
+@media (max-width: 420px) {
+  .hero .carousel a {
+    font-size: 13px;
+  }
+  .hero .position i {
+    width: 9vw;
+  }
+  .playback {
+    min-width: 30px;
+  }
+}
+@media (max-width: 360px) {
+  .hero .position i,
+  .hero .position {
+    font-size: 0;
+    gap: 0;
+  }
+  .hero .position i {
+    display: none;
+  }
+}
+.workbench {
+  position: relative;
+  isolation: isolate;
+  color: #fff0da;
+  background: #221510;
+  display: flex;
+  align-items: center;
+  min-height: clamp(500px, 55vw, 95svh);
+  overflow: hidden;
+  padding: var(--edge);
+}
+.workbench img,
+.workbench:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.workbench:before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #1a0904cf, transparent 65%);
+}
+.workbench h2 {
+  font-size: clamp(70px, 8.5vw, 180px);
+  letter-spacing: -0.075em;
+  font-weight: 500;
+  line-height: 0.94;
+}
+.workbench .line {
+  margin-top: 2em;
+}
+.chapter,
+.planning,
+.build-sola {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.chapter figure {
+  margin: 0;
+  overflow: hidden;
+}
+.chapter figure img {
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+.reverse figure {
+  order: -1;
+}
+.narrative {
+  padding: var(--edge);
+  max-width: 52vw;
+}
+.narrative p,
+.build-sola p {
+  margin: 1.35em 0;
+  max-width: 29em;
+}
+.spec {
+  display: flex;
+  gap: 20px;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--line);
+  margin-top: 2.1em;
+  font-size: clamp(14px, 1.08vw, 22px);
+}
+.spec span + span:before {
+  content: "·";
+  margin-right: 20px;
+}
+.reverse {
+  background: #f6dfd3;
+}
+.build-sola {
+  background: var(--ink);
+  color: #ffe6db;
+  padding: 5vw var(--edge);
+  gap: 7vw;
+}
+.sketch svg {
+  display: block;
+  width: 100%;
+  max-height: 54svh;
+}
+.build-sola .pill {
+  background: #ffe6db;
+  color: var(--ink);
+}
+.build-sola .pill:hover {
+  background: #ffae8b;
+}
+.planning {
+  padding: 6vw var(--edge) 8vw;
+  align-items: start;
+  gap: 4vw;
+  background: #f7eade;
+}
+.planning .rows {
+  margin: 0;
+}
+.planning h2 {
+  font-size: 4.6vw;
+}
+#packaging {
+  padding-bottom: 2vw;
+}
+
+@keyframes wood {
+  from {
+    transform: scale(1.16) translateY(-3%);
+  }
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes uncovered {
+  from {
+    clip-path: inset(13% 13% 13% 13% round 22px);
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(83px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes lettering {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes foil {
+  from {
+    stroke-dashoffset: 440;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .workbench img,
+    .chapter figure img {
+      animation: wood linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 80%;
+    }
+    .workbench > div,
+    .narrative,
+    .product,
+    .planning > div:first-child,
+    .build-sola > div:first-child {
+      animation: lettering linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    .chapter figure {
+      animation: uncovered linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .sketch {
+      view-timeline-name: --drawing;
+    }
+    .sketch .lid {
+      animation: lift linear both;
+      animation-timeline: --drawing;
+      animation-range: entry 10% entry 95%;
+    }
+    .sketch .lid path:not(:first-child) {
+      stroke-dasharray: 440;
+      animation: foil linear both;
+      animation-timeline: --drawing;
+      animation-range: entry 25% cover 55%;
+    }
+  }
+}
+@media (max-width: 990px) {
+  .chapter figure {
+    height: 100%;
+  }
+  .chapter figure img {
+    height: 100%;
+  }
+  .spec {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .spec span + span:before {
+    margin-right: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .workbench {
+    padding: 44px var(--edge);
+    min-height: 85svh;
+    align-items: end;
+  }
+  .workbench h2 {
+    font-size: clamp(56px, 15vw, 90px);
+  }
+  .workbench img {
+    object-position: 74% center;
+  }
+  .workbench:before {
+    background: linear-gradient(0deg, #190903e8, transparent 68%);
+  }
+  .workbench .line {
+    margin-top: 16px;
+  }
+  .chapter,
+  .planning,
+  .build-sola {
+    grid-template-columns: 1fr;
+  }
+  .narrative {
+    padding: 48px var(--edge);
+    max-width: none;
+  }
+  .chapter figure {
+    order: 0;
+    height: auto;
+  }
+  .chapter figure img {
+    aspect-ratio: 1.05;
+  }
+  .build-sola,
+  .planning {
+    padding: 55px var(--edge);
+    gap: 25px;
+  }
+  .build-sola .sketch {
+    order: -1;
+  }
+  .planning h2 {
+    font-size: 11vw;
+  }
+  .planning .rows {
+    margin-top: 12px;
+  }
+  #packaging {
+    padding-bottom: 12px;
+  }
+}

@@ -66,12 +66,12 @@ test("a fast scroll reversal keeps the product, heading and copy on screen", asy
         opacity(hero.querySelector(".intro h1")!),
         opacity(hero.querySelector(".intro p")!),
         opacity(hero.querySelector(".hero-image")!) *
-          layers.reduce((sum, layer) => sum + opacity(layer), 0),
+          Math.max(...layers.map(opacity)),
       );
     }
     return values;
   });
-  expect(Math.min(...frames)).toBeGreaterThan(0.45);
+  expect(Math.min(...frames)).toBeGreaterThan(0.95);
   await expect(
     page.locator(".product-layer[aria-hidden=false] img"),
   ).toHaveAttribute("src", "/assets/main.webp");

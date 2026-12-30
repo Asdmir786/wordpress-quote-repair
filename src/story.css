@@ -82,15 +82,23 @@
 .product-layer {
   position: absolute;
   inset: 0;
+  opacity: 1;
+  z-index: 0;
   pointer-events: none;
 }
 .product-layer[aria-hidden="true"] {
+  z-index: 1;
   opacity: 0;
   transform: translateX(3%) scale(.97);
 }
 @media (prefers-reduced-motion: no-preference) {
   .product-layer {
-    transition: opacity .32s ease-in-out, transform .52s var(--ease);
+    transition: transform .52s var(--ease);
+  }
+  /* Only fade the outgoing layer. Rapid reversals must always have a
+     fully opaque, loaded product underneath the dissolving image. */
+  .product-layer[aria-hidden="true"] {
+    transition: opacity .26s ease-out, transform .52s var(--ease);
   }
   .hero .intro h1 span {
     display: block;

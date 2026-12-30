@@ -79,6 +79,8 @@
   }
   nav.open {
     display: grid;
+    max-height: calc(100svh - 86px);
+    overflow-y: auto;
     gap: 0;
     position: absolute;
     top: 94%;

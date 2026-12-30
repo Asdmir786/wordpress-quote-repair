@@ -68,68 +68,86 @@ export function Header() {
   const [menu, setMenu] = useState(false),
     [list, setList] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    const mobile = matchMedia("(max-width: 760px)");
+    function reset() {
+      setMenu(false);
+      setList(false);
+    }
     function close(e: Event) {
       if (!ref.current?.contains(e.target as Node)) {
-        setMenu(false);
-        setList(false);
+        reset();
       }
     }
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        setList(false);
-        setMenu(false);
+        if (toggle.current?.getAttribute("aria-expanded") === "true") {
+          toggle.current.focus();
+        } else {
+          ref.current
+            ?.querySelector<HTMLButtonElement>(
+              ".dropdown button[aria-expanded=true]",
+            )
+            ?.focus();
+        }
+        reset();
       }
     }
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", escape);
     document.addEventListener("focusin", close);
+    mobile.addEventListener("change", reset);
     return () => {
+      mobile.removeEventListener("change", reset);
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("keydown", escape);
       document.removeEventListener("focusin", close);
     };
   }, []);
+  const navigation = (
+    <nav
+      id="nav"
+      className={menu ? "open" : ""}
+      onClick={(e) => {
+        if ((e.target as Element).closest("a")) {
+          setMenu(false);
+          setList(false);
+        }
+      }}
+    >
+      <div className="dropdown">
+        <button aria-expanded={list} onClick={() => setList(!list)}>
+          Packaging <ChevronDown size={15} />
+        </button>
+        {list && (
+          <div className="sheet">
+            {products.map((p) => (
+              <a key={p.slug} href={"/" + p.slug + "/"}>
+                <img src={"/assets/" + p.img + "-sm.webp"} alt="" />
+                {p.name}
+                <ArrowUpRight size={17} />
+              </a>
+            ))}
+            <a href="/#packaging">
+              All packaging <ArrowRight size={17} />
+            </a>
+          </div>
+        )}
+      </div>
+      <a href="/materials/">Materials</a>
+      <a href="/#process">Process</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  );
   return (
     <header ref={ref}>
       <a href="#content" className="skip">
         Skip to content
       </a>
       <Logo />
-      <nav
-        id="nav"
-        className={menu ? "open" : ""}
-        onClick={(e) => {
-          if ((e.target as Element).closest("a")) {
-            setMenu(false);
-            setList(false);
-          }
-        }}
-      >
-        <div className="dropdown">
-          <button aria-expanded={list} onClick={() => setList(!list)}>
-            Packaging <ChevronDown size={15} />
-          </button>
-          {list && (
-            <div className="sheet">
-              {products.map((p) => (
-                <a key={p.slug} href={"/" + p.slug + "/"}>
-                  <img src={"/assets/" + p.img + "-sm.webp"} alt="" />
-                  {p.name}
-                  <ArrowUpRight size={17} />
-                </a>
-              ))}
-              <a href="/#packaging">
-                All packaging <ArrowRight size={17} />
-              </a>
-            </div>
-          )}
-        </div>
-        <a href="/materials/">Materials</a>
-        <a href="/#process">Process</a>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-      </nav>
+      {!menu && navigation}
       <div className="actions">
         <a
           className="desk-link"
@@ -142,6 +160,7 @@ export function Header() {
         <Link href="/quote/">Get a quote</Link>
         <button
           className="toggle"
+          ref={toggle}
           aria-label={menu ? "Close navigation" : "Open navigation"}
           aria-expanded={menu}
           aria-controls="nav"
@@ -153,6 +172,7 @@ export function Header() {
           {menu ? <X /> : <Menu />}
         </button>
       </div>
+      {menu && navigation}
     </header>
   );
 }

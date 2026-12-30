@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check, ArrowRight, ArrowLeft, TriangleAlert } from "lucide-react";
 import { colours, finishes, products } from "./catalogue";
 import { Link, Photo } from "./shared";
@@ -11,28 +11,130 @@ const initial =
     (p) => p.slug === new URLSearchParams(location.search).get("box"),
   ) || products[0];
 const labels = ["Length", "Width", "Height"];
+type Draft = {
+  slug: string;
+  size: string[];
+  quantity: string;
+  colour: string;
+  finish: string;
+  artwork: string;
+  details: { name: string; email: string; company: string; notes: string };
+};
+
+// One draft per quote journey. A new product link should never inherit another
+// enquiry's details. The browser history only holds the key and the step.
+function readDraft(key: string): Draft | undefined {
+  try {
+    const draft: Draft = JSON.parse(sessionStorage.getItem(key) ?? "null");
+    if (
+      products.some((item) => item.slug === draft?.slug) &&
+      Array.isArray(draft.size) &&
+      draft.size.length === 3 &&
+      Object.hasOwn(colours, draft.colour) &&
+      finishes.includes(draft.finish) &&
+      [
+        ...draft.size,
+        draft.quantity,
+        draft.artwork,
+        draft.details.name,
+        draft.details.email,
+        draft.details.company,
+        draft.details.notes,
+      ].every((value) => typeof value === "string")
+    )
+      return draft;
+  } catch {
+    // Unavailable storage must not prevent starting a quote.
+  }
+}
+
 export default function Enquiry({ quote }: { quote: boolean }) {
   const [mode, setMode] = useMode();
-  const [product, setProduct] = useState(initial),
-    [size, setSize] = useState(initial.size.map(String)),
-    [quantity, setQuantity] = useState("500");
-  const [colour, setColour] = useState(initial.colour),
-    [finish, setFinish] = useState(
-      new URLSearchParams(location.search).get("finish") === "gold"
-        ? "Gold foil"
-        : "Matte",
+  const [key] = useState<string>(
+    () => history.state?.quoteKey ?? "ff-quote-" + crypto.randomUUID(),
+  );
+  const [saved] = useState(() => (quote ? readDraft(key) : undefined));
+  const [product, setProduct] = useState(
+      products.find((p) => p.slug === saved?.slug) ?? initial,
     ),
-    [artwork, setArtwork] = useState("");
-  const [contact, setContact] = useState(!quote),
+    [size, setSize] = useState(saved?.size ?? initial.size.map(String)),
+    [quantity, setQuantity] = useState(saved?.quantity ?? "500");
+  const [colour, setColour] = useState(saved?.colour ?? initial.colour),
+    [finish, setFinish] = useState(
+      saved?.finish ??
+        (new URLSearchParams(location.search).get("finish") === "gold"
+          ? "Gold foil"
+          : "Matte"),
+    ),
+    [artwork, setArtwork] = useState(saved?.artwork ?? "");
+  const [contact, setContact] = useState(
+      !quote || Boolean(saved && history.state?.details),
+    ),
     [pending, setPending] = useState(false),
     [error, setError] = useState(""),
     [receipt, setReceipt] = useState<Receipt>();
-  const [details, setDetails] = useState({
-    name: "",
-    company: "",
-    email: "",
-    notes: "",
-  });
+  const [details, setDetails] = useState(
+    saved?.details ?? {
+      name: "",
+      company: "",
+      email: "",
+      notes: "",
+    },
+  );
+  useEffect(() => {
+    if (!quote || receipt) return;
+    if (history.state?.quoteKey !== key)
+      history.replaceState(
+        { ...history.state, quoteKey: key, details: false },
+        "",
+      );
+    const draft: Draft = {
+      slug: product.slug,
+      size,
+      quantity,
+      colour,
+      finish,
+      artwork,
+      details,
+    };
+    try {
+      sessionStorage.setItem(key, JSON.stringify(draft));
+    } catch {
+      // Keep the in-memory form usable in private browsing.
+    }
+  }, [
+    quote,
+    receipt,
+    key,
+    product,
+    size,
+    quantity,
+    colour,
+    finish,
+    artwork,
+    details,
+  ]);
+  useEffect(() => {
+    if (!quote) return;
+    function restoreStep(event: PopStateEvent) {
+      if (event.state?.quoteKey !== key) return;
+      if (receipt) {
+        location.reload();
+        return;
+      }
+      // Forward after an edit must pass the same constraints as Continue.
+      const form = document.querySelector<HTMLFormElement>(
+        ".brief:not(.second) form",
+      );
+      if (event.state.details && form && !form.reportValidity()) {
+        history.back();
+        return;
+      }
+      changeStep(Boolean(event.state.details));
+    }
+    window.addEventListener("popstate", restoreStep);
+    return () => window.removeEventListener("popstate", restoreStep);
+  }, [key, quote, receipt]);
   const changeStep = (next: boolean) => {
     setContact(next);
     setError("");
@@ -45,6 +147,7 @@ export default function Enquiry({ quote }: { quote: boolean }) {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!contact) {
+      history.pushState({ ...history.state, quoteKey: key, details: true }, "");
       changeStep(true);
       return;
     }
@@ -71,6 +174,14 @@ export default function Enquiry({ quote }: { quote: boolean }) {
         ...spec,
       });
       setReceipt(result);
+      if (quote) {
+        try {
+          sessionStorage.removeItem(key);
+        } catch {
+          // Storage may be disabled.
+        }
+        history.replaceState(null, "");
+      }
       window.scrollTo(0, 0);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Please try again.");
@@ -269,7 +380,8 @@ export default function Enquiry({ quote }: { quote: boolean }) {
                 <button
                   className="line"
                   type="button"
-                  onClick={() => changeStep(false)}
+                  disabled={pending}
+                  onClick={() => history.back()}
                 >
                   <ArrowLeft size={16} />
                   Edit box
@@ -311,8 +423,9 @@ export default function Enquiry({ quote }: { quote: boolean }) {
               />
             </label>
             <small>
-              Use test details. This portfolio stores requests locally and sends
-              no external email.
+              Use fictional details and a test email such as buyer@example.test.
+              The server saves your request in a test inbox. No external email
+              is sent.
             </small>
           </>
         )}

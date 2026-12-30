@@ -559,7 +559,7 @@ export default function Desk() {
             </>
           )}
           <div className="work-bottom">
-            <span>Local inboxes · No external delivery</span>
+            <span>Test inboxes · No external delivery</span>
             <a href="/contact/" target="_blank" rel="noopener">
               Contact form <ArrowUpRight size={14} />
             </a>

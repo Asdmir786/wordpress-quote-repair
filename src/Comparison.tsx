@@ -358,7 +358,8 @@ export function Comparison({
           </summary>
           <p>
             WordPress saved the form before routing. Each receipt below is the
-            message captured locally from wp_mail. No external email was sent.
+            message captured by the server from wp_mail. No external email was
+            sent.
           </p>
           <pre>
             {JSON.stringify(

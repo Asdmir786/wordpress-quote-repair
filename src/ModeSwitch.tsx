@@ -16,7 +16,7 @@ export function useMode() {
     const url = new URL(location.href);
     if (url.searchParams.has("mode")) {
       url.searchParams.set("mode", next);
-      history.replaceState(null, "", url);
+      history.replaceState(history.state, "", url);
     }
   }
   return [value, change] as const;

@@ -60,9 +60,9 @@ function Home() {
             <Suspense fallback={<p>Preparing box…</p>}>
               <Box
                 product="Mailers"
-                colour="Claret"
+                colour="Cobalt"
                 finish="Matte"
-                size={[275, 200, 85]}
+                size={[300, 220, 95]}
                 interactive
               />
             </Suspense>

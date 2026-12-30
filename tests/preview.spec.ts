@@ -12,6 +12,17 @@ test("preview rotates, opens, changes size and folds with reduced motion", async
     });
   await waitForPaint();
   const closed = await canvas.screenshot();
+  const print = page.getByRole("button", { name: "Sample print" });
+  await print.click();
+  await expect(print).toHaveAttribute("aria-pressed", "false");
+  await expect
+    .poll(async () => (await canvas.screenshot()).equals(closed))
+    .toBe(false);
+  await print.click();
+  const lid = page.getByRole("slider", { name: "Lid position" });
+  await lid.press("ArrowRight");
+  await expect(lid).toHaveAttribute("aria-valuetext", "1% open");
+  await lid.press("Home");
   await page.getByRole("button", { name: "Open lid" }).click();
   await expect(page.getByRole("button", { name: "Close lid" })).toBeVisible();
   const open = await canvas.screenshot();
@@ -22,7 +33,15 @@ test("preview rotates, opens, changes size and folds with reduced motion", async
   await expect(page.locator(".caption")).toContainText("300 × 180 × 95 mm");
   await page.goto("/#process");
   await waitForPaint();
+  await expect(
+    page.getByRole("button", { name: "Open the box" }),
+  ).toHaveAttribute("aria-pressed", "true");
   const folded = await canvas.screenshot();
   await page.getByRole("button", { name: "Unfold the box" }).click();
   expect((await canvas.screenshot()).equals(folded)).toBe(false);
+  const flat = await canvas.screenshot();
+  await page.getByRole("button", { name: "Fold the box · Closed" }).click();
+  await expect
+    .poll(async () => (await canvas.screenshot()).equals(flat))
+    .toBe(false);
 });

@@ -307,17 +307,17 @@ header .pill {
   transition:
     background-color 0.55s,
     color 0.55s;
-  min-height: clamp(680px, 100svh, 75vw);
+  min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  overflow: hidden;
+  overflow: clip;
 }
 .stage {
   display: flex;
   align-items: center;
   position: relative;
   padding: 0 var(--edge);
-  min-height: 37vw;
+  min-height: 0;
 }
 .intro {
   position: relative;
@@ -359,7 +359,7 @@ header .pill {
   right: 2.3vw;
   top: 50%;
   transform: translateY(-50%);
-  animation: arrive 0.95s var(--ease) both;
+  animation: packaging-arrival 0.95s var(--ease) both;
 }
 .hero-image img {
   mask-image:
@@ -413,7 +413,7 @@ header .pill {
     transform: none;
   }
 }
-@keyframes arrive {
+@keyframes packaging-arrival {
   from {
     opacity: 0;
     transform: translate(7%, -45%) rotate(5deg) scale(0.92);

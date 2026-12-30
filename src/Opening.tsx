@@ -36,7 +36,13 @@ export default function Opening() {
   );
   const [held, hold] = useState(false);
   const [visible, setVisible] = useState(!document.hidden);
-  const start = useRef(0);
+  const start = useRef({ x: 0, y: 0 });
+  const [ready, setReady] = useState<number[]>([]);
+  // Keep the last product visible if a fling outruns the next image download.
+  const [picture, setPicture] = useState(0);
+  useEffect(() => {
+    if (ready.includes(index)) setPicture(index);
+  }, [ready, index]);
   const p = products[index];
   const [first, second, copy] = chapters[index];
   const advance = (amount: number) => {
@@ -105,11 +111,13 @@ export default function Opening() {
         <Header />
         <main id="content" className="stage">
           <div className="intro">
-            <div key={p.slug} aria-live={playing ? "off" : "polite"}>
+            <div aria-live={playing ? "off" : "polite"}>
               <h1>
-                {first}
-                <br />
-                {second}
+                <span key={p.slug}>
+                  {first}
+                  <br />
+                  {second}
+                </span>
               </h1>
               <p>{copy}</p>
             </div>
@@ -126,17 +134,34 @@ export default function Opening() {
             href={"/" + p.slug + "/"}
             aria-label={"Explore " + p.name}
             className="hero-image"
-            key={p.img}
             onTouchStart={(e) => {
-              start.current = e.touches[0].clientX;
+              start.current = {
+                x: e.touches[0].clientX,
+                y: e.touches[0].clientY,
+              };
               setPlaying(false);
             }}
             onTouchEnd={(e) => {
-              const d = e.changedTouches[0].clientX - start.current;
-              if (Math.abs(d) > 50) advance(d < 0 ? 1 : -1);
+              const dx = e.changedTouches[0].clientX - start.current.x;
+              const dy = e.changedTouches[0].clientY - start.current.y;
+              if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.4))
+                advance(dx < 0 ? 1 : -1);
             }}
           >
-            <Photo name={p.img} alt={p.alt} eager />
+            {products.map((item, i) => (
+              <span
+                key={item.slug}
+                className="product-layer"
+                aria-hidden={i !== picture}
+                onLoadCapture={() =>
+                  setReady((previous) =>
+                    previous.includes(i) ? previous : [...previous, i],
+                  )
+                }
+              >
+                <Photo name={item.img} alt={item.alt} eager />
+              </span>
+            ))}
           </a>
         </main>
         <div className="rail">

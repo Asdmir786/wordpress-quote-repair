@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Rotate3D, RotateCcw } from "lucide-react";
+import { Rotate3D, RotateCcw, Layers } from "lucide-react";
 import { colours, products } from "./catalogue";
 
 interface Shape {
@@ -16,12 +16,15 @@ export default function Box({
   size,
   interactive,
 }: Shape) {
+  const spin = useRef(0);
   const mount = useRef<HTMLDivElement>(null);
   const [unavailable, setUnavailable] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [lift, setLift] = useState(interactive ? 48 : 0);
+  const [printed, setPrinted] = useState(true);
+  const open = lift > 0;
   const [turn, setTurn] = useState(0);
-  const target = useRef({ open, turn });
-  target.current = { open, turn };
+  const target = useRef({ lift, turn, printed });
+  target.current = { lift, turn, printed };
   const [l, w, h] = size;
   useEffect(() => {
     let alive = true,
@@ -38,6 +41,7 @@ export default function Box({
             !!interactive,
             target.current,
             () => target.current,
+            spin,
           );
       })
       .catch(() => {
@@ -56,7 +60,15 @@ export default function Box({
         ref={mount}
         role="img"
         aria-label={
-          product + " in " + colour + ", " + size.join(" by ") + " millimetres"
+          product +
+          " in " +
+          colour +
+          ", " +
+          finish +
+          (printed ? ", sample print" : ", plain") +
+          ", " +
+          size.join(" by ") +
+          " millimetres"
         }
       >
         <canvas />
@@ -72,7 +84,56 @@ export default function Box({
             <Rotate3D size={19} />
             Drag to rotate
           </div>
+          {!interactive && (
+            <button
+              type="button"
+              className="sample-print"
+              aria-pressed={printed}
+              onClick={() => setPrinted(!printed)}
+            >
+              <Layers size={16} />
+              Sample print
+            </button>
+          )}
+          {interactive && (
+            <span className="sheet-size">{size.join(" × ")} mm</span>
+          )}
           <div className="view-tools">
+            {interactive ? (
+              <div
+                className="fold-stops"
+                role="group"
+                aria-label="Mailer assembly"
+              >
+                {(
+                  [
+                    [100, "Flat sheet", "Unfold the box"],
+                    [48, "Open", "Open the box"],
+                    [0, "Closed", "Fold the box"],
+                  ] as const
+                ).map(([value, name, label]) => (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-label={label + " · " + name}
+                    aria-pressed={lift === value}
+                    onClick={() => setLift(value)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={lift}
+                aria-label="Lid position"
+                aria-valuetext={lift + "% open"}
+                onChange={(e) => setLift(e.target.valueAsNumber)}
+              />
+            )}
             <button
               className="circle"
               aria-label="Rotate box"
@@ -80,19 +141,15 @@ export default function Box({
             >
               <RotateCcw size={19} />
             </button>
-            <button
-              aria-pressed={open}
-              className="line"
-              onClick={() => setOpen(!open)}
-            >
-              {interactive
-                ? open
-                  ? "Fold the box"
-                  : "Unfold the box"
-                : open
-                  ? "Close lid"
-                  : "Open lid"}
-            </button>
+            {!interactive && (
+              <button
+                aria-pressed={open}
+                className="line"
+                onClick={() => setLift(open ? 0 : 100)}
+              >
+                {open ? "Close lid" : "Open lid"}
+              </button>
+            )}
           </div>
         </>
       )}
